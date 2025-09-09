@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>🌱 New Donation</title>
+  </head>
+  <body style="font-family: Arial, sans-serif; line-height: 1.5; color: #333;">
+    <h2 style="color: #2f855a;">🌱 The Give Garden</h2>
+
+    <p><strong>{{ donor_name }}</strong> ({{ donor_email }}) just made a donation!</p>
+
+    <p>
+      Amount: <strong>£{{ amount }}</strong><br />
+      Plant: <strong>{{ plant_name }}</strong><br />
+      Status: <strong>{{ status }}</strong>
+    </p>
+
+    <h3>📦 Delivery Details</h3>
+    {% if is_gift %}
+      <p><strong>Recipient:</strong> {{ recipient_name }}</p>
+      <p>
+        {{ recipient_street }}, {{ recipient_city }},
+        {{ recipient_postcode }}, {{ recipient_country }}
+      </p>
+    {% else %}
+      <p><strong>Donor Address:</strong></p>
+      <p>
+        {{ donor_street }}, {{ donor_city }},
+        {{ donor_postcode }}, {{ donor_country }}
+      </p>
+    {% endif %}
+
+    {% if gift_message %}
+      <h4>💌 Gift Message</h4>
+      <p>{{ gift_message }}</p>
+    {% endif %}
+
+    <p>💚 This donation has been recorded in our database.</p>
+    <p>With love,<br />🌱 The Give Garden System</p>
+  </body>
+</html>
